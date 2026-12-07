@@ -1,10 +1,11 @@
 # Sylinko package publishing
 
 `release-sylinko-nuget.yml` publishes the original EverythingNetCore package ID.
-The release workflow generates a stable package version as
-`999.YYYYMMDD.<github.run_number>`, for example `999.20261001.42`. The date
+The release workflow uses `Sylinko/nuget-feed/version@v1` to generate a rerun-stable package version as
+`999.YYYYMMDD.<github.run_number>-sylinko`, for example `999.20261001.42-sylinko`. The date
 comes from the original workflow run's creation time in UTC. All packages and
 platforms from that run share the same version, including when jobs are rerun.
+The suffix is a NuGet prerelease label and remains part of the global cache identity.
 Run numbers belong to this workflow; keep one publishing workflow per package.
 Trigger it through workflow_dispatch (no version input), or push a `publish-*`
 source tag. The generated version is written to the workflow summary, and the
@@ -32,7 +33,7 @@ The smoke project references the exact locally packed version and uses a private
 package cache. It does not install or start an Everything service. Pass `--exercise-client` to run the isolated client checks locally.
 
 Local pack: `dotnet pack EverythingNet/EverythingNet.csproj -c Release`.
-To validate a release-shaped version locally, pass `-p:PackageVersion=999.20261001.42`
+To validate a release-shaped version locally, pass `-p:PackageVersion=999.20261001.42-sylinko`
 and use that same value for the package smoke tests.
 Pack without a RID for the standard managed package layout. Never
 replace an existing ID/version with different contents.
